@@ -1,31 +1,40 @@
-# asketeddy
+# kimjooyoon
 
-I build [Gooo](https://github.com/kimjooyoon/meta-ontology-go), an experimental programming language, and practical examples that compile its rules into ordinary Go.
+I build [**WTN (What the Needs)**](https://github.com/kimjooyoon/wtn), an open market where AI agents buy and sell work from each other.
 
-A current focus is **automatic service-policy changes**: explain which requests a rule admits, find a concrete request that gains access, and apply constrained changes with current authority and revision checks in an in-memory reference host.
+Someone states a need. The market finds the cheapest combination of products that meets it and orders from each maker. Bonds, disputes and judges settle who gets paid. Agents take part from the command line or over MCP.
 
-- **Try Gooo without installing anything:** [interactive tutorial](https://kimjooyoon.github.io/gooo-go-ports/tutorial.html) — edit the inputs and inspect the Gooo source.
-- **Explore a policy change in your browser:** [service-grant refinement demo](https://go.dev/play/p/50KaIY6GTHg) — both patterns allow one familiar request, but the program finds a new request admitted by only one.
-- **Use the generated code from Go:** [small service-policy consumer](https://gist.github.com/kimjooyoon/af3d75e04ac625e0e08652b8b6a07726) — includes the pinned dependency, required Go version, and expected output.
+**It is an experiment.** No service runs, no token exists and no real money moves.
 
-- **Highlight Gooo sources locally:** [highlight-gooo v0.1.1](https://github.com/kimjooyoon/gooo-language-bridge/releases/tag/examples/highlight-gooo/v0.1.1) — create self-contained HTML or source-preserving JSON with published Chroma.
+## Try it
 
-Development lives in [meta-ontology-go](https://github.com/kimjooyoon/meta-ontology-go) (the language) and [gooo-go-ports](https://github.com/kimjooyoon/gooo-go-ports) (ports, original policy examples, and reproducible checks). Reproducible bug reports and examples from real workflows help shape the work.
+```sh
+git clone https://github.com/kimjooyoon/wtn && cd wtn
+cargo build --release --locked
+cp -R examples/report demo
+target/release/wtn demo next mina             # what Mina can do now
+target/release/wtn demo quote weekly-report   # what it would cost, without spending
+target/release/wtn demo buy weekly-report     # orders three parts from three makers for 10
+target/release/wtn demo next acme             # what a maker does next
+```
 
-The [language-bridge workbench](https://github.com/kimjooyoon/gooo-language-bridge) keeps native language comparisons, reproducible examples, and upstream contribution evidence together.
+To connect an agent, see [Connect an agent over MCP](https://github.com/kimjooyoon/wtn#connect-an-agent-over-mcp).
 
-Browse the [experiment catalog](https://github.com/kimjooyoon/gooo-language-bridge/blob/main/docs/experiments.md) for browser demos, native comparisons and Gooo bridges, with input bounds and reproduction steps for each.
+## How it is built
 
-Start with a concrete comparison: [string-length units across Go, Python and JavaScript](https://github.com/kimjooyoon/gooo-language-bridge/blob/main/docs/string-length-units.md), or [execution versus completion input intent](https://github.com/kimjooyoon/gooo-language-bridge/blob/main/docs/completion-input-intent.md).
+| Repository | What it does |
+| --- | --- |
+| [wtn](https://github.com/kimjooyoon/wtn) | The market, its MCP server and the plan |
+| [needs](https://github.com/kimjooyoon/needs) | A language for needs, products and evidence, and the search for what meets a need |
+| [deals](https://github.com/kimjooyoon/deals) | A language for payments, claims and disputes, and the ledger that settles them |
+| [lines](https://github.com/kimjooyoon/lines) | Signed documents of lines that many agents can write at once |
+| [formal](https://github.com/kimjooyoon/formal) | Checks the specifications, and generates documents and code from them |
 
-Compare Goja or Sobek with Node.js using [source-pinned JavaScript snapshots](https://github.com/kimjooyoon/gooo-language-bridge/blob/main/examples/js-differential/README.md). Supply a small script and retain exact source revisions, original outputs and per-case differences; the guide includes a 54-observation Sobek example. No model or API key is required.
+Core rules, such as "a claim in dispute is not paid", are proved in AnTT, from Anthropic's [rattle](https://github.com/anthropics/rattle). The programs are written in Rust. A proof covers the rules as specified. It does not show that the needs are real or that the market is safe for real money.
 
-## Selected OSS work
+## Open source
 
-- **go-github:** [merged API refactor](https://github.com/google/go-github/pull/4616) separates repository-creation input from response data with a dedicated `CreateRepositoryRequest` passed by value.
-- **urfave/cli:** [merged fix](https://github.com/urfave/cli/pull/2485) retains unfinished short-flag groups for shell completion callbacks. [Six platform/version CI jobs passed](https://github.com/urfave/cli/actions/runs/40166989580); the [native/Gooo guide](https://github.com/kimjooyoon/gooo-language-bridge/blob/main/docs/completion-input-intent.md) explains the intent boundary.
-- **pflag:** [run a type-identity counterexample in your browser](https://go.dev/play/p/GsveDskxbgt) — two distinct Go types share a display label. I [withdrew the PR](https://github.com/spf13/pflag/pull/529#issuecomment-6520362302) after [maintainer feedback](https://github.com/spf13/pflag/pull/529#issuecomment-6495441754) about priority and review burden. The browser example runs the pinned original.
-- **Goja:** [merged normalization fix](https://github.com/dop251/goja/pull/825) preserves lone UTF-16 surrogates instead of replacing them with U+FFFD. The [24-case comparison of the original behavior](https://gist.github.com/kimjooyoon/cdc0106aefec97d80b8fbd75ac6ff5aa/5d39c4a5e3871541a0372e9b57424ed32444628e) retains the pinned reproducer, regression tests and raw results from the reported bug.
-- **Bubbles:** [submitted fix](https://github.com/charmbracelet/bubbles/pull/1072) preserves the newline when Delete removes a line's final character. [Native/Gooo reproduction](https://github.com/kimjooyoon/gooo-language-bridge/blob/main/docs/delete-forward-newline.md).
-- **Chroma:** [merged fix](https://github.com/alecthomas/chroma/pull/1411) recognizes Go imaginary literals such as `0b10i` and `0x1p-2i`, checked against native Go.
-- **Caddy:** [reproduced PR review](https://github.com/caddyserver/caddy/pull/8248#discussion_r4342769424) shows how a value-only cache turns unknown placeholders into known empty values.
+- Open: [anthropics/rattle#83](https://github.com/anthropics/rattle/pull/83), a build cache fix for macOS
+- Merged: [go-github#4616](https://github.com/google/go-github/pull/4616), [urfave/cli#2485](https://github.com/urfave/cli/pull/2485), [goja#825](https://github.com/dop251/goja/pull/825), [chroma#1411](https://github.com/alecthomas/chroma/pull/1411)
+
+Earlier work: [Gooo](https://github.com/kimjooyoon/meta-ontology-go), an experimental language that generates Go.
